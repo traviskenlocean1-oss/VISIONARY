@@ -493,7 +493,8 @@ form{padding-right:var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:10p
     var first = bot ? '' : name.split(' ')[0].replace(/[<>&"]/g, '');
     form.innerHTML = '<div class="sent" role="status"><b>Got it' + (first ? ', ' + first : '') + '.</b>I\'ll reach out right away. If it\'s urgent, call or text (561) 889-0507.</div>';
   });
-  document.querySelectorAll('[data-conv="call"]').forEach(function (a) { a.addEventListener('click', function () { if (window.gtag) { window.gtag('event', 'click_to_call'); window.gtag('event', 'conversion', { send_to: 'AW-18533187487/iURPCKWss8cdEJ__p4VF' }); } }); // Google Ads: Call click - ads page });
+  /* Google Ads: Call click - ads page */
+  document.querySelectorAll('[data-conv="call"]').forEach(function (a) { a.addEventListener('click', function () { if (window.gtag) { window.gtag('event', 'click_to_call'); window.gtag('event', 'conversion', { send_to: 'AW-18533187487/iURPCKWss8cdEJ__p4VF' }); } }); });
 })();
 </script>
 </body>
