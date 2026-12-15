@@ -91,6 +91,8 @@ img,video{display:block;max-width:100%}
 .lead p+p{margin-top:calc(var(--u)*.9)}
 .lead b{color:#fff;font-weight:700}
 .lead .promise b{display:block;font-size:1.22em;line-height:1.12;letter-spacing:-.03em;margin-bottom:.25em}
+.promise-link{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:rgba(0,0,0,.25);transition:text-decoration-color .2s}
+.promise-link:hover{text-decoration-color:currentColor}
 h1{position:absolute;left:calc(var(--split) + var(--gap));bottom:calc(100% - var(--s0,316px) + 1.6vw);width:41.5vw;font-size:3.231vw;font-weight:700;line-height:.95;letter-spacing:-.03em;color:rgba(255,255,255,.6)}
 h1 .w{color:#fff}
 .proof{position:absolute;left:var(--pad);bottom:calc(var(--u)*1.25);display:flex;gap:calc(var(--u)*4.5);align-items:flex-start}
@@ -260,7 +262,7 @@ form{padding-right:var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:10p
     <span class="flank" id="fl1" aria-hidden="true">Visionary</span><span class="flank" id="fl2" aria-hidden="true">Web Studio</span>
     <div class="hcopy" id="hcopy">
       <div class="lead">
-        <p class="promise"><b>Pay half to start. Pay the rest only when you love it.</b> One-time price from $500, no monthly contract, live in about 2 weeks.</p>
+        <p class="promise"><b><a class="promise-link" href="#steps">Pay half to start. Pay the rest only when you love it.</a></b> One-time price from $500, no monthly contract, live in about 2 weeks.</p>
         <p>Your customers look you up before they ever call, and most of them judge the business by its website.</p>
       </div>
       <h1>Your website is quietly losing you calls. <span class="w">Let's turn it around.</span></h1>
