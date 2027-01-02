@@ -125,7 +125,18 @@ h1 .w{color:#fff}
 .case .pill:hover{background:#cdcdcd}
 .case p{font-size:var(--u);font-weight:500;line-height:1.3;letter-spacing:-.02em;color:rgba(255,255,255,.7)}
 .case .chips{display:flex;flex-wrap:wrap;gap:6px}
-.case .chips span{font-size:calc(var(--u)*.72);font-weight:600;border:1px solid rgba(255,255,255,.3);padding:.2em .6em;color:rgba(255,255,255,.85)}
+.case .chips a{font-size:calc(var(--u)*.72);font-weight:600;border:1px solid rgba(255,255,255,.3);padding:.2em .6em;color:rgba(255,255,255,.85);transition:background .15s,color .15s}
+.case .chips a:hover{background:#fff;color:#000}
+.case .like{justify-self:start;font-weight:700;font-size:calc(var(--u)*.9);border-bottom:1px solid currentColor;padding-bottom:2px}
+.case .like:hover{opacity:.7}
+/* quick quote strip under the hero */
+.qq{padding:calc(var(--u)*3.2) var(--pad);border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
+.qq-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:calc(var(--u)*2);align-items:end}
+.qq-t h2{font-size:calc(var(--u)*1.6);font-weight:700;letter-spacing:-.03em;line-height:1.05}
+.qq-t p{margin-top:.5em;color:rgba(255,255,255,.6);font-weight:500;line-height:1.35}
+#qqForm{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:12px;align-items:end}
+#qqForm button{border:0;cursor:pointer;font:inherit;height:calc(var(--u)*3.05);white-space:nowrap}
+.qq .sent{grid-column:1/-1}
 .case .shots{padding:calc(var(--u)*2) var(--gap) calc(var(--u)*2) 0;display:grid;gap:var(--gap)}
 .case .shots img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#222}
 .case .shots img:nth-child(2){width:72%;margin-left:auto}
@@ -222,6 +233,8 @@ form{padding-right:var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:10p
   .big{padding:0 16px;font-size:24px}
   .count{padding:40px 16px 0}.count b{font-size:56px}
   .case .meta{position:relative;top:0}
+  .qq-in,#qqForm{grid-template-columns:1fr}
+  .qq-t h2{font-size:clamp(24px,6.5vw,30px)}
   .case.more{display:none}
   body{padding-bottom:76px}
   .case .shots{padding:0 16px 24px}
@@ -265,7 +278,7 @@ form{padding-right:var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:10p
     <span class="flank" id="fl1" aria-hidden="true">Visionary</span><span class="flank" id="fl2" aria-hidden="true">Web Studio</span>
     <div class="hcopy" id="hcopy">
       <div class="lead">
-        <p class="promise"><b><a class="promise-link" href="#steps">Pay half to start. Pay the rest only when you love it.</a></b> One-time price from $500, no monthly contract, live in about 2 weeks.</p>
+        <p class="promise"><b><a class="promise-link" href="#quote">Pay half to start. Pay the rest only when you love it.</a></b> One-time price from $500, no monthly contract, live in about 2 weeks.</p>
         <p>Your customers look you up before they ever call, and most of them judge the business by its website.</p>
       </div>
       <h1>Your website is quietly losing you calls. <span class="w">Let's turn it around.</span></h1>
@@ -276,6 +289,19 @@ form{padding-right:var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:10p
         <div><b>50%</b><span>Paid only when you love it</span></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="sec qq" id="qq" aria-labelledby="qq-h">
+  <div class="qq-in">
+    <div class="qq-t"><h2 id="qq-h">Get a price without a call.</h2><p>Tell me your business and your number. I'll text you a price the same day.</p></div>
+    <form id="qqForm" novalidate>
+      <div class="f"><label for="qq-biz">Your business</label><input id="qq-biz" name="business" placeholder="Barbershop in Hialeah" required></div>
+      <div class="f"><label for="qq-site">Current website (if any)</label><input id="qq-site" name="site" placeholder="None yet"></div>
+      <div class="f"><label for="qq-phone">Phone</label><input id="qq-phone" name="phone" type="tel" autocomplete="tel" required></div>
+      <div class="hp" aria-hidden="true"><label>Website<input name="_hp_website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-a" type="submit">Text me a price ↗</button>
+    </form>
   </div>
 </section>
 
@@ -290,35 +316,35 @@ form{padding-right:var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:10p
 
 <section class="sec cases" id="work" aria-label="Recent work">
   <article class="case">
-    <div class="meta rv"><div class="row"><h3>Psychotic Love</h3><a class="pill" href="https://psychoticlove.net" target="_blank" rel="noopener">Live site ↗</a></div><p>A streetwear store with members-only drops, real card payments and promo codes, and a storefront you walk into as you scroll.</p><div class="chips"><span>E-commerce</span><span>Payments</span><span>Members</span></div></div>
+    <div class="meta rv"><div class="row"><h3>Psychotic Love</h3><a class="pill" href="https://psychoticlove.net" target="_blank" rel="noopener">Live site ↗</a></div><p>A streetwear store with members-only drops, real card payments and promo codes, and a storefront you walk into as you scroll.</p><div class="chips"><a href="https://psychoticlove.net" target="_blank" rel="noopener">E-commerce</a><a href="https://psychoticlove.net" target="_blank" rel="noopener">Payments</a><a href="https://psychoticlove.net" target="_blank" rel="noopener">Members</a></div><a class="like" href="#quote" data-like>Get a site like this →</a></div>
     <div class="shots"><img src="/assets/lp/psychotic-a2.jpg" alt="Psychotic Love storefront home page" loading="lazy"><img src="/assets/lp/psychotic-b2.jpg" alt="Psychotic Love neon store interior" loading="lazy"></div>
   </article>
   <article class="case">
-    <div class="meta rv"><div class="row"><h3>Aurelia Med Spa</h3><a class="pill" href="https://aurelia-med-spa.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Live site ↗</a></div><p>A calm, high-end med spa site with treatment pages, gift cards and online booking built in.</p><div class="chips"><span>Med spa</span><span>Booking</span><span>Multi-page</span></div></div>
+    <div class="meta rv"><div class="row"><h3>Aurelia Med Spa</h3><a class="pill" href="https://aurelia-med-spa.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Live site ↗</a></div><p>A calm, high-end med spa site with treatment pages, gift cards and online booking built in.</p><div class="chips"><a href="https://aurelia-med-spa.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Med spa</a><a href="https://aurelia-med-spa.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Booking</a><a href="https://aurelia-med-spa.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Multi-page</a></div><a class="like" href="#quote" data-like>Get a site like this →</a></div>
     <div class="shots"><img src="/assets/lp/aurelia-a2.jpg" alt="Aurelia Med Spa home page" loading="lazy"><img src="/assets/lp/aurelia-b2.jpg" alt="Aurelia golden spa section" loading="lazy"></div>
   </article>
   <article class="case">
-    <div class="meta rv"><div class="row"><h3>Artic Air &amp; Plumbing</h3><a class="pill" href="https://hvac-plumbing-demo.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Live site ↗</a></div><p>An AC and plumbing company site built to get the phone ringing: call buttons everywhere, 24/7 emergency up front, every service and area listed.</p><div class="chips"><span>Trades</span><span>Local SEO</span><span>Calls</span></div></div>
+    <div class="meta rv"><div class="row"><h3>Artic Air &amp; Plumbing</h3><a class="pill" href="https://hvac-plumbing-demo.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Live site ↗</a></div><p>An AC and plumbing company site built to get the phone ringing: call buttons everywhere, 24/7 emergency up front, every service and area listed.</p><div class="chips"><a href="https://hvac-plumbing-demo.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Trades</a><a href="https://hvac-plumbing-demo.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Local SEO</a><a href="https://hvac-plumbing-demo.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Calls</a></div><a class="like" href="#quote" data-like>Get a site like this →</a></div>
     <div class="shots"><img src="/assets/lp/artic-a2.jpg" alt="Artic Air home page" loading="lazy"><img src="/assets/lp/artic-b2.jpg" alt="Artic Air thermostat dial section" loading="lazy"></div>
   </article>
   <article class="case">
-    <div class="meta rv"><div class="row"><h3>Meadowline</h3><a class="pill" href="https://meadowline.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Live site ↗</a></div><p>A landscaping company site with a free-estimate form, every service explained, and the areas they cover for Google.</p><div class="chips"><span>Landscaping</span><span>Lead form</span><span>Local SEO</span></div></div>
+    <div class="meta rv"><div class="row"><h3>Meadowline</h3><a class="pill" href="https://meadowline.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Live site ↗</a></div><p>A landscaping company site with a free-estimate form, every service explained, and the areas they cover for Google.</p><div class="chips"><a href="https://meadowline.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Landscaping</a><a href="https://meadowline.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Lead form</a><a href="https://meadowline.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Local SEO</a></div><a class="like" href="#quote" data-like>Get a site like this →</a></div>
     <div class="shots"><img src="/assets/lp/meadowline-a2.jpg" alt="Meadowline home page" loading="lazy"><img src="/assets/lp/meadowline-b2.jpg" alt="Meadowline field of yard photos" loading="lazy"></div>
   </article>
   <article class="case">
-    <div class="meta rv"><div class="row"><h3>Vein &amp; Slab</h3><a class="pill" href="https://vein-and-slab.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Live site ↗</a></div><p>An 11-page stone countertop site with full-screen material video, every slab shown by name, and a quote button on every page.</p><div class="chips"><span>Countertops</span><span>Video</span><span>11 pages</span></div></div>
+    <div class="meta rv"><div class="row"><h3>Vein &amp; Slab</h3><a class="pill" href="https://vein-and-slab.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Live site ↗</a></div><p>An 11-page stone countertop site with full-screen material video, every slab shown by name, and a quote button on every page.</p><div class="chips"><a href="https://vein-and-slab.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Countertops</a><a href="https://vein-and-slab.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Video</a><a href="https://vein-and-slab.traviskenlocean1.workers.dev" target="_blank" rel="noopener">11 pages</a></div><a class="like" href="#quote" data-like>Get a site like this →</a></div>
     <div class="shots"><img src="/assets/lp/vein-a.jpg" alt="Vein &amp; Slab stone countertop home page" loading="lazy"><img src="/assets/lp/vein-b.jpg" alt="Vein &amp; Slab quartz, marble and granite panels" loading="lazy"></div>
   </article>
   <article class="case more">
-    <div class="meta rv"><div class="row"><h3>STACK</h3><a class="pill" href="https://stack.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Live site ↗</a></div><p>A burger restaurant site with a 3D burger that stacks itself as you scroll, bold color everywhere, and the menu one tap away.</p><div class="chips"><span>Restaurant</span><span>3D</span><span>Menu</span></div></div>
+    <div class="meta rv"><div class="row"><h3>STACK</h3><a class="pill" href="https://stack.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Live site ↗</a></div><p>A burger restaurant site with a 3D burger that stacks itself as you scroll, bold color everywhere, and the menu one tap away.</p><div class="chips"><a href="https://stack.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Restaurant</a><a href="https://stack.traviskenlocean1.workers.dev" target="_blank" rel="noopener">3D</a><a href="https://stack.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Menu</a></div><a class="like" href="#quote" data-like>Get a site like this →</a></div>
     <div class="shots"><img src="/assets/lp/stack-a.jpg" alt="STACK burger restaurant home page" loading="lazy"><img src="/assets/lp/stack-b.jpg" alt="STACK Food That Feels Good section" loading="lazy"></div>
   </article>
   <article class="case more">
-    <div class="meta rv"><div class="row"><h3>Steadfast</h3><a class="pill" href="https://steadfast.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Live site ↗</a></div><p>A strength gym with its coaches, programs and a wall of member photos, so the site feels like walking into the gym.</p><div class="chips"><span>Gym</span><span>Programs</span><span>Community</span></div></div>
+    <div class="meta rv"><div class="row"><h3>Steadfast</h3><a class="pill" href="https://steadfast.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Live site ↗</a></div><p>A strength gym with its coaches, programs and a wall of member photos, so the site feels like walking into the gym.</p><div class="chips"><a href="https://steadfast.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Gym</a><a href="https://steadfast.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Programs</a><a href="https://steadfast.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Community</a></div><a class="like" href="#quote" data-like>Get a site like this →</a></div>
     <div class="shots"><img src="/assets/lp/steadfast-a.jpg" alt="Steadfast gym home page" loading="lazy"><img src="/assets/lp/steadfast-b.jpg" alt="Steadfast member polaroid wall" loading="lazy"></div>
   </article>
   <article class="case more">
-    <div class="meta rv"><div class="row"><h3>SOLE Residence</h3><a class="pill" href="https://sole-residence.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Live site ↗</a></div><p>A 28-page luxury real estate site with residence pages, floor plans and a cinematic intro.</p><div class="chips"><span>Real estate</span><span>28 pages</span><span>Motion</span></div></div>
+    <div class="meta rv"><div class="row"><h3>SOLE Residence</h3><a class="pill" href="https://sole-residence.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Live site ↗</a></div><p>A 28-page luxury real estate site with residence pages, floor plans and a cinematic intro.</p><div class="chips"><a href="https://sole-residence.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Real estate</a><a href="https://sole-residence.traviskenlocean1.workers.dev" target="_blank" rel="noopener">28 pages</a><a href="https://sole-residence.traviskenlocean1.workers.dev" target="_blank" rel="noopener">Motion</a></div><a class="like" href="#quote" data-like>Get a site like this →</a></div>
     <div class="shots"><img src="/assets/lp/sole-a.jpg" alt="SOLE Residence home page" loading="lazy"><img src="/assets/lp/sole-b.jpg" alt="SOLE Residence garden residence section" loading="lazy"></div>
   </article>
 </section>
@@ -493,19 +519,44 @@ form{padding-right:var(--gap);display:grid;grid-template-columns:1fr 1fr;gap:10p
       bad.setCustomValidity(!name ? 'Add your name so I know who to ask for.' : 'Add a 10-digit phone number so I can call you back.');
       bad.reportValidity(); setTimeout(function () { bad.setCustomValidity(''); }, 2000); return;
     }
-    if (!bot) {
-      var time = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' });
-      var fd = new FormData();
-      [['name', name], ['email', email], ['phone', phone], ['message', msg], ['source', location.href], ['time', time], ['_subject', 'New Lead (Ads landing page) | Visionary Web Studio'], ['_template', 'table'], ['_captcha', 'false'], ['_honey', ''], ['_replyto', email]].forEach(function (kv) { fd.append(kv[0], kv[1]); });
-      fetch('https://formsubmit.co/ajax/visionarywebstudio6@gmail.com', { method: 'POST', headers: { Accept: 'application/json' }, body: fd }).catch(function () {});
-      fetch(INBOX, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: name, phone: phone, email: email, message: msg, page: location.href, time: time, form: 'ads landing page' }) }).catch(function () {});
-      if (window.gtag) {
-        window.gtag('event', 'generate_lead', { method: 'form' });
-        window.gtag('event', 'conversion', { send_to: 'AW-18533187487/lb5gCKKss8cdEJ__p4VF' }); // Google Ads: Form lead - ads page
-      }
-    }
+    if (!bot) sendLead(name, phone, email, msg, 'New Lead (Ads landing page) | Visionary Web Studio', 'ads landing page');
     var first = bot ? '' : name.split(' ')[0].replace(/[<>&"]/g, '');
     form.innerHTML = '<div class="sent" role="status"><b>Got it' + (first ? ', ' + first : '') + '.</b>I\'ll reach out right away. If it\'s urgent, call or text (561) 889-0507.</div>';
+  });
+  function sendLead(name, phone, email, msg, subject, tag) {
+    var time = new Date().toLocaleString('en-US', { timeZone: 'America/New_York' });
+    var fd = new FormData();
+    [['name', name], ['email', email], ['phone', phone], ['message', msg], ['source', location.href], ['time', time], ['_subject', subject], ['_template', 'table'], ['_captcha', 'false'], ['_honey', ''], ['_replyto', email]].forEach(function (kv) { fd.append(kv[0], kv[1]); });
+    fetch('https://formsubmit.co/ajax/visionarywebstudio6@gmail.com', { method: 'POST', headers: { Accept: 'application/json' }, body: fd }).catch(function () {});
+    fetch(INBOX, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ name: name, phone: phone, email: email, message: msg, page: location.href, time: time, form: tag }) }).catch(function () {});
+    if (window.gtag) {
+      window.gtag('event', 'generate_lead', { method: 'form' });
+      window.gtag('event', 'conversion', { send_to: 'AW-18533187487/lb5gCKKss8cdEJ__p4VF' }); // Google Ads: Form lead - ads page
+    }
+  }
+
+  /* quick quote (no call): business + current site + phone, same pipeline and bot traps */
+  var qq = $('#qqForm');
+  qq.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (n) { return (qq.elements[n] && qq.elements[n].value || '').trim(); };
+    var biz = v('business'), site = v('site'), phone = v('phone');
+    var bot = v('_hp_website') !== '' || Date.now() - LOADED < 3000;
+    if (!bot && (!biz || phone.replace(/\D/g, '').length < 10)) {
+      var bad = !biz ? qq.elements.business : qq.elements.phone; bad.focus();
+      bad.setCustomValidity(!biz ? 'Tell me what kind of business you run.' : 'Add a 10-digit phone number so I can text you.');
+      bad.reportValidity(); setTimeout(function () { bad.setCustomValidity(''); }, 2000); return;
+    }
+    if (!bot) sendLead('(quick quote)', phone, '', 'Business: ' + biz + '\nCurrent site: ' + (site || 'none') + '\nWants a price by text.', 'Quick Quote (text me a price) | Visionary Web Studio', 'quick quote');
+    qq.innerHTML = '<div class="sent" role="status"><b>Got it.</b>I\'ll text you a price today. If it\'s urgent, call or text (561) 889-0507.</div>';
+  });
+
+  /* "Get a site like this": start the quote message with the site they liked */
+  document.querySelectorAll('[data-like]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var t = a.closest('.meta').querySelector('h3').textContent, m = $('#q-msg');
+      if (m && !m.value) m.value = 'I\'d like a site like ' + t + ' for my business: ';
+    });
   });
   /* Google Ads: Call click - ads page */
   var TEXT_CONV = 'AW-18533187487/k9i5CJ3t2NQdEJ__p4VF'; // Google Ads: Text click - ads page
